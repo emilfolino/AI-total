@@ -1,479 +1,228 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hus H plan 4 – challenge studios</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm architectural presentation, like an architect's client walkthrough
-   IDEA: a cut-away scale model of the floor you can pick up and walk into
-   PICTURE: full-screen 3D model of corridor, H428, H429, H430 with preset camera stops
-   COLOUR and TYPE: deep fjord teal #0f4c5c, warm oak, signal coral #e8613c; Inter Tight + Inter
-   LAYOUT: model fills the screen; a slim card top-left (bottom on phones) with views and notes */
-:root{color-scheme:light dark;--bg:light-dark(#eef0ee,#14191b);--ink:light-dark(#11211f,#eef3f2);--card:light-dark(rgba(255,255,255,.93),rgba(22,30,32,.93));--line:light-dark(#d6dcda,#2e3a3c);--teal:#0f4c5c;--coral:#e8613c;--mute:light-dark(#566664,#9fb0ae)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<title>AI, totalförsvar och samhällskritisk mjukvara – Campus 2028 | BTH</title>
+<meta name="description" content="Ett nytt campusprogram på Blekinge Tekniska Högskola: projektbaserad systemutveckling med AI, tillsammans med aktörer inom totalförsvar och samhällskritiska system.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<style>
-#stage{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#stage:active{cursor:grabbing}
-.card{position:fixed;left:16px;top:16px;width:340px;max-height:calc(100% - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
-h1{font:800 22px/1.1 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--mute);font-size:13.5px;margin:0 0 12px}
-.views{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.views button{font:600 13.5px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.views button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.views button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-#info h2{font:600 16px/1.25 "Inter Tight",sans-serif;margin:0 0 4px}
-#info p{margin:0 0 8px;font-size:14px}
-#info ul{margin:0 0 8px;padding-left:18px;font-size:14px}
-.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin:6px 0 0}
-.snap{font:600 14px Inter,sans-serif;min-height:44px;width:100%;margin:0 0 10px;border-radius:10px;border:0;background:var(--coral);color:#fff;cursor:pointer}
-.snap:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-#shot{position:fixed;inset:0;background:rgba(10,14,15,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:5}
-#shot.on{display:flex}
-#shot img{max-width:100%;max-height:calc(100% - 90px);border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#shot p{color:#eef3f2;margin:0;font-size:14px;text-align:center}
-#shot button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#fff;color:#11211f;cursor:pointer}
-.hint{position:fixed;right:16px;bottom:14px;font-size:13px;color:var(--mute);background:var(--card);padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:600 16px Inter,sans-serif;color:var(--mute);pointer-events:none}
-@media(max-width:700px){
- .card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%;padding:12px 14px}
- h1{font-size:18px}.sub{display:none}
- .views{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
- .views button{flex:none}
- .hint{display:none}
-}
-</style>
-<canvas id="stage" aria-label="3D model of Hus H plan 4"></canvas>
-<div id="load">Building the model…</div>
-<section class="card" aria-label="Views and notes">
- <h1>Hus H plan 4: challenge studios</h1>
- <p class="sub">Proposal for the bachelor's programme <b>AI och Totalförsvar och samhällskritisk mjukvara</b></p>
- <div class="views" id="views" role="group" aria-label="Camera views"></div>
- <button type="button" class="snap" id="snap">High-resolution image of this view</button>
- <div id="info" aria-live="polite"></div>
- <p class="note">Concept model. Room sizes are estimated from your photos and the evacuation plan, not measured. Partner panels show names only; swap in the official logo files once each partner has approved their use.</p>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#">
+   <img src="assets/bth-logo.svg" alt="Blekinge Tekniska Högskola">
+   <span>Campus 2028</span>
+  </a>
+  <nav aria-label="Huvudmeny">
+   <ul>
+    <li><a href="#varfor">Varför</a></li>
+    <li><a href="#sa-arbetar-vi">Så arbetar vi</a></li>
+    <li><a href="#lokaler">Lokalerna</a></li>
+    <li><a href="#kurser">Kurser</a></li>
+    <li><a href="#partners">Partners</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero">
+ <div class="wrap">
+  <p class="kicker">Campusprogram · 180 hp · Karlskrona</p>
+  <h1>AI, totalförsvar och samhällskritisk mjukvara</h1>
+  <p class="lead">Lär dig bygga system som samhället inte kan vara utan. Du arbetar i projekt med verkliga aktörer, med Claude som läroassistent och senare som teammedlem, i en miljö som är byggd för samarbete.</p>
+  <a class="btn" href="#sa-arbetar-vi">Så arbetar vi</a>
+  <a class="btn ghost" href="#kurser">Se kursupplägget</a>
+  <div class="facts">
+   <div><b>180 hp</b><span>tre år på campus</span></div>
+   <div><b>Projekt</b><span>från idé till mål i grupp</span></div>
+   <div><b>Claude</b><span>läroassistent och teammate</span></div>
+   <div><b>Verkliga aktörer</b><span>samhällskritiska uppdrag</span></div>
+  </div>
+ </div>
 </section>
-<div id="shot" role="dialog" aria-label="High-resolution image"><img id="shotimg" alt="High-resolution render of the current view"><p id="shotcap">Right-click the image and choose Save image (on a phone: press and hold).</p><button type="button" id="shotclose">Close</button></div>
-<div class="hint">Drag to look around · scroll or pinch to zoom · right-drag or two fingers to pan</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
-const load = document.getElementById('load');
-if (!window.THREE) { load.textContent = 'Could not load the 3D library.'; throw new Error('no three'); }
-const T = THREE, PI = Math.PI;
-const canvas = document.getElementById('stage');
-let renderer;
-try { renderer = new T.WebGLRenderer({canvas, antialias:true}); } catch(e) { load.textContent = 'This browser cannot show 3D (WebGL is off).'; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-const scene = new T.Scene();
-scene.background = new T.Color(0xe6e9e7);
-const camera = new T.PerspectiveCamera(55, 1, 0.05, 200);
+<section id="varfor">
+ <div class="wrap split">
+  <div>
+   <h2>Programmering förändras. Ansvaret gör det inte.</h2>
+   <p>Generativ AI skriver och hanterar kod allt bättre, och många undrar om programmering fortfarande är en säker väg till jobb. Vi tycker att frågan är fel ställd.</p>
+   <p>När AI tar över delar av hantverket blir det viktigare att förstå problemet, välja rätt arkitektur, granska resultatet och ta ansvar för system som måste fungera. Det gäller särskilt i samhällskritiska miljöer.</p>
+  </div>
+  <div>
+   <h3>Det här är nytt</h3>
+   <ul class="check">
+    <li><b>AI som ett verktyg</b> i både undervisning och studentstöd.</li>
+    <li><b>Projekt i stället för traditionella kurser.</b> Processen väger tyngre i examinationen.</li>
+    <li><b>Samhällskritiska system och totalförsvar</b> som genomgående teman.</li>
+    <li><b>En fysisk plats</b> där studenterna har sin arbetsplats på campus.</li>
+    <li><b>Fler valbara kurser</b>, även sådana som inte handlar om programmering.</li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-/* ---------- lights ---------- */
-scene.add(new T.HemisphereLight(0xffffff, 0x8d877c, 0.62));
-scene.add(new T.AmbientLight(0xffffff, 0.18));
-const sun = new T.DirectionalLight(0xfff4e6, 0.75);
-sun.position.set(16, 22, 4); sun.target.position.set(-3.5, 0, 8); scene.add(sun.target);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, {left:-20, right:20, top:20, bottom:-20, near:1, far:70});
-sun.shadow.bias = -0.0005; scene.add(sun);
+<section id="sa-arbetar-vi" class="alt">
+ <div class="wrap">
+  <h2>Så arbetar vi</h2>
+  <p class="intro">Färre föreläsningar, mer samtal. Kurserna drivs av problem från våra samarbetspartners, och kunskapen byggs på vägen mot en lösning.</p>
+  <div class="cols">
+   <article class="card"><h3>Problembaserat lärande</h3><p>Flera kurser inleds med ett problem från en partner. Undervisningen byggs kring problemet och vägen fram till lösningen.</p></article>
+   <article class="card"><h3>Projektbaserat</h3><p>Med ett mål i fokus ligger processen till större del av examinationen än tidigare.</p></article>
+   <article class="card"><h3>Grupparbeten</h3><p>Flera kurser bygger på samarbete och diskussion i grupper som gemensamt arbetar mot målet.</p></article>
+   <article class="card"><h3>Seminarieformer</h3><p>I stället för att sitta och lyssna bjuds du in till diskussion. Kunskapen byggs tillsammans.</p></article>
+   <article class="card"><h3>Verkliga aktörer</h3><p>Samhällskritiska projekt gör nyttan med det du lär dig tydligare än vid egna påhittade projekt.</p></article>
+   <article class="card"><h3>En attraktiv arbetsplats</h3><p>Du får en miljö som liknar en arbetsplats snarare än en skolsal. Se rummen längre ner.</p></article>
+  </div>
 
-/* ---------- helpers ---------- */
-const M = (c, o={}) => new T.MeshStandardMaterial(Object.assign({color:c, roughness:.82, metalness:0}, o));
-const m = {
-  wall:M(0xeceae4), floor:M(0x9c9c9f,{roughness:.55}), carpet:M(0x77716b), studioFloor:M(0x3b3f44),
-  oak:M(0xc89a62,{roughness:.6}), black:M(0x1e1f22,{roughness:.5}), metal:M(0x9ea3a8,{metalness:.6,roughness:.35}),
-  mesh:M(0x2a2c30), screen:M(0x0d0f12,{roughness:.2,metalness:.3}), white:M(0xf7f7f5,{roughness:.35}),
-  glass:new T.MeshStandardMaterial({color:0xcfe3ea, transparent:true, opacity:.22, roughness:.05, metalness:.1, depthWrite:false}),
-  pane:new T.MeshStandardMaterial({color:0xe3f0f8, emissive:0xcfe6f5, emissiveIntensity:.55}),
-  frame:M(0x6d6f72,{metalness:.4}), sofaGrey:M(0xb9b9b6), darkSofa:M(0x4a4d4f), green:M(0x4d7a4f), leaf:M(0x3f7a3a,{side:T.DoubleSide}),
-  felt:M(0x8a8f8c), teal:M(0x0f4c5c), coral:M(0xe8613c), sand:M(0xd8c3a0), sage:M(0x8fa58b), curtain:M(0x24513a,{side:T.DoubleSide, roughness:.95}),
-  ceiling:M(0xf3f3f0,{side:T.DoubleSide}), lamp:new T.MeshStandardMaterial({color:0xffffff, emissive:0xffffff, emissiveIntensity:.9}),
-  blue:M(0x2b4fa0)
-};
-const walls = [], items = [], labels = [];
-/* H428 corners [x, z] in metres, traced from the evacuation plan at the same scale as H430 (NE, SE, SW, NW) */
-const H428 = [[-2.4, 7.66], [-2.4, 13.77], [-12.32, 18.19], [-14.94, 13.13]];
-const U = (() => { const dx = H428[3][0] - H428[0][0], dz = H428[3][1] - H428[0][1], l = Math.hypot(dx, dz); return [dx/l, dz/l]; })();
-const V = [U[1], -U[0]];   /* across the room, north wall to south wall */
-function mesh(g, mat, x, y, z, p) { const me = new T.Mesh(g, mat); me.position.set(x, y, z); (p||scene).add(me); return me; }
-function box(w, h, d, mat, x, y, z, p) { return mesh(new T.BoxGeometry(w, h, d), mat, x, y + h/2, z, p); }
-function cyl(rt, rb, h, mat, x, y, z, p, s=20) { return mesh(new T.CylinderGeometry(rt, rb, h, s), mat, x, y + h/2, z, p); }
-function grp(x, z, ry=0, y=0) { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g; }
-const N = 0, S = PI, E = -PI/2, W = PI/2;   /* objects are modelled facing -z (north) */
+  <h3 class="sep">Claude följer dig genom programmet</h3>
+  <div class="timeline">
+   <div class="step"><b>Första halvåret</b><h3>Claude som läroassistent</h3><p>Vi inleder första året med Claude som en integrerad del i undervisningen. Du lär dig att använda AI som verktyg och att granska vad den levererar.</p></div>
+   <div class="step s2"><b>År 2</b><h3>Claude som teammate</h3><p>Claude blir en medlem i projekten, ytterligare en medarbetare i gruppen.</p></div>
+   <div class="step s3"><b>År 2–3</b><h3>Projekt med partners</h3><p>Ett mindre och därefter ett stort gruppprojekt mot samarbetspartner, och ett examensarbete.</p></div>
+  </div>
+ </div>
+</section>
 
-function tex(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  const t = new T.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
-}
-function plane(w, h, texture, x, y, z, ry, p, list) {
-  const me = mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({map:texture, roughness:.7}), x, y, z, p);
-  me.rotation.y = ry; (list||items).push(me); return me;
-}
-function label(text, color, x, y, z) {
-  const t = tex(640, 160, (c, w, h) => {
-    c.fillStyle = '#fff'; c.beginPath(); c.roundRect ? c.roundRect(6, 6, w-12, h-12, 28) : c.rect(6, 6, w-12, h-12); c.fill();
-    c.lineWidth = 10; c.strokeStyle = color; c.stroke();
-    c.fillStyle = color; c.font = '800 74px "Inter Tight",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w/2, h/2 + 4);
-  });
-  const s = new T.Sprite(new T.SpriteMaterial({map:t, depthTest:false})); s.scale.set(3.2, .8, 1); s.position.set(x, y, z); s.renderOrder = 10; scene.add(s); labels.push(s);
-}
+<section id="lokaler">
+ <div class="wrap">
+  <h2>Lokalerna: challenge studios i Hus H</h2>
+  <p class="intro">Programmet får sin egen plats på plan 4 i Hus H. Målet är att minst 30 studenter finns på plats, och att rummen känns som en arbetsplats. Dra i modellen för att titta runt, och välj vy för att gå in i rummen.</p>
+  <div class="roomframe">
+   <iframe src="assets/rum.html" title="Interaktiv 3D-modell av Hus H plan 4 med korridor, H428, H429 och H430" loading="lazy"></iframe>
+  </div>
+  <p class="caption">Konceptmodell. Rumsstorlekar är uppskattade, inte uppmätta. Partnerpanelerna visar bara namn tills respektive partner godkänt användning av sin logotyp. Modellen kräver WebGL och laddar 3D-biblioteket från internet.</p>
 
-/* walls: axis-aligned, base at floor so they can be cut down in overview */
-const H = 2.7, TH = .12;
-function wall(x0, z0, x1, z1, h=H, mat=m.wall) {
-  const L = Math.hypot(x1-x0, z1-z0); const g = new T.BoxGeometry(L, h, TH); g.translate(0, h/2, 0);
-  const me = mesh(g, mat, (x0+x1)/2, 0, (z0+z1)/2); me.rotation.y = -Math.atan2(z1-z0, x1-x0); walls.push(me); return me;
-}
-function lintel(x0, z0, x1, z1, y0) {
-  const L = Math.hypot(x1-x0, z1-z0) || .01; const me = box(L, H-y0, TH, m.wall, (x0+x1)/2, y0, (z0+z1)/2);
-  me.rotation.y = -Math.atan2(z1-z0, x1-x0); items.push(me);
-}
-function wallGaps(axis, fixed, a, b, gaps, h=H) {      /* axis 'x': wall runs along x at z=fixed */
-  let cur = a;
-  for (const [g0, g1] of gaps) {
-    if (g0 > cur) axis === 'x' ? wall(cur, fixed, g0, fixed, h) : wall(fixed, cur, fixed, g0, h);
-    axis === 'x' ? lintel(g0, fixed, g1, fixed, 2.1) : lintel(fixed, g0, fixed, g1, 2.1);
-    cur = g1;
-  }
-  if (b > cur) axis === 'x' ? wall(cur, fixed, b, fixed, h) : wall(fixed, cur, fixed, b, h);
-}
+  <div class="cols" style="margin-top:36px">
+   <article class="card"><h3>H429 och H430</h3><p>Studenternas arbetsrum. H430 behöver rustas upp på samma sätt som H429.</p></article>
+   <article class="card"><h3>Inspelningsstudion flyttar</h3><p>Om salen mitt emot H429 kan tas över flyttar inspelningsstudion dit, och studenterna får tillgång till H429.</p></article>
+   <article class="card"><h3>Partnerkorridoren</h3><p>På sikt kan kontor längre ner i H-korridoren, där projektrum finns, bli aktuella. Partnernas logotyper kan pryda väggarna utanför.</p></article>
+  </div>
+ </div>
+</section>
 
-/* ---------- furniture ---------- */
-function chair(x, z, ry, seat=m.mesh, p) {
-  const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; (p||scene).add(g);
-  cyl(.3, .3, .04, m.black, 0, .03, 0, g, 5); cyl(.025, .025, .4, m.metal, 0, .06, 0, g);
-  box(.48, .07, .46, seat, 0, .44, 0, g); box(.46, .52, .05, m.mesh, 0, .54, .23, g);
-  return g;
-}
-function laptop(x, z, ry) {
-  const g = grp(x, z, ry, .74); box(.32, .015, .22, m.metal, 0, 0, 0, g);
-  const lid = box(.32, .21, .012, m.metal, 0, 0, .11, g); lid.rotation.x = -.25;
-}
-function screenStand(x, z, ry, w=1.2, h=.7, text, color) {
-  const g = grp(x, z, ry); box(.6, .04, .45, m.black, 0, 0, 0, g); box(.06, 1.1, .06, m.black, 0, 0, 0, g);
-  box(w, h, .06, m.screen, 0, 1.05, 0, g);
-  if (text) plane(w*.94, h*.9, tex(512, 300, (c, W2, H2) => {
-    c.fillStyle = color; c.fillRect(0, 0, W2, H2); c.fillStyle = '#fff';
-    c.font = '600 30px Inter,sans-serif'; c.fillText('Utmaning', 30, 60);
-    c.font = '800 ' + (text.length > 12 ? 42 : 56) + 'px "Inter Tight",sans-serif'; c.fillText(text, 30, 140);
-    c.globalAlpha = .55; c.fillRect(30, 190, 300, 10); c.fillRect(30, 220, 220, 10); c.fillRect(30, 250, 260, 10);
-  }), 0, 1.05 + h/2, -.035, PI, g, []);
-  return g;
-}
-function stickyBoard(w, h, title) {
-  return tex(1024, Math.round(1024*h/w), (c, W2, H2) => {
-    c.fillStyle = '#fbfbf9'; c.fillRect(0, 0, W2, H2);
-    c.fillStyle = '#1b2a2c'; c.font = '700 ' + Math.round(H2*.09) + 'px "Inter Tight",sans-serif'; c.fillText(title, W2*.04, H2*.14);
-    const cols = ['#ffd84d', '#ff9f80', '#9fe0c9', '#a8c8ff', '#f6b6e1'];
-    const n = Math.round(w*7); let seed = title.length * 7;
-    const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < n; i++) {
-      const s = H2*.13, x = W2*.04 + rnd()*(W2*.9 - s), y = H2*.24 + rnd()*(H2*.66 - s);
-      c.fillStyle = cols[i % 5]; c.fillRect(x, y, s, s);
-      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x + s*.12, y + s*.3, s*.7, s*.06); c.fillRect(x + s*.12, y + s*.5, s*.5, s*.06);
-    }
-    c.strokeStyle = '#2d5d8a'; c.lineWidth = 5; c.beginPath(); c.moveTo(W2*.6, H2*.9); c.bezierCurveTo(W2*.7, H2*.5, W2*.8, H2*.95, W2*.95, H2*.6); c.stroke();
-  });
-}
-function whiteboard(x, z, ry, w, title) {
-  const g = grp(x, z, ry);
-  for (const s of [-1, 1]) { box(.04, 1.95, .04, m.metal, s*w/2, 0, 0, g); box(.5, .04, .04, m.metal, s*w/2, .1, 0, g); }
-  box(w, 1.2, .03, m.white, 0, .72, 0, g);
-  const t = stickyBoard(w, 1.2, title);
-  plane(w*.98, 1.18, t, 0, 1.32, -.02, PI, g, []); plane(w*.98, 1.18, t, 0, 1.32, .02, 0, g, []);
-}
-function pod(cx, cz, rug, color, partner) {
-  const r = mesh(new T.PlaneGeometry(3.0, 3.9), rug, cx, .008, cz - .15); r.rotation.x = -PI/2;
-  box(1.4, .04, 2.8, m.oak, cx, .7, cz);
-  for (const [dx, dz] of [[-.62, -1.32], [.62, -1.32], [-.62, 1.32], [.62, 1.32]]) box(.05, .7, .05, m.black, cx+dx, 0, cz+dz);
-  box(.12, .2, .5, m.felt, cx, .74, cz);                        /* power + cable tray */
-  for (const dz of [-.9, 0, .9]) {
-    chair(cx - 1.05, cz + dz, E); chair(cx + 1.05, cz + dz, W);
-    laptop(cx - .42, cz + dz, E); laptop(cx + .42, cz + dz, W);
-  }
-  screenStand(cx, cz - 1.75, S, 1.2, .7, partner, color);
-}
-function sofa(x, z, ry, mat, w=2.0) {
-  const g = grp(x, z, ry);
-  box(w, .42, .85, mat, 0, 0, 0, g); box(w, .45, .2, mat, 0, .42, .33, g);
-  box(.18, .25, .85, mat, -w/2 + .09, .42, 0, g); box(.18, .25, .85, mat, w/2 - .09, .42, 0, g);
-}
-function armchair(x, z, ry) { const g = grp(x, z, ry); box(.8, .45, .75, m.green, 0, 0, 0, g); box(.8, .6, .15, m.green, 0, .45, .3, g); box(.12, .22, .7, m.green, -.34, .45, 0, g); box(.12, .22, .7, m.green, .34, .45, 0, g); }
-function ovalTable(x, z, rx, rz, h=.5) { const t = cyl(1, 1, .04, m.oak, x, h, z, null, 40); t.scale.set(rx, 1, rz); cyl(.04, .04, h, m.metal, x, 0, z); cyl(.3, .3, .02, m.metal, x, 0, z); }
-function highTable(x, z) { cyl(.42, .42, .04, m.oak, x, 1.05, z, null, 32); cyl(.05, .05, 1.05, m.black, x, 0, z); cyl(.3, .3, .03, m.black, x, 0, z); }
-function tripodLegs(g, h) {
-  for (let i = 0; i < 3; i++) { const a = i*2*PI/3; const leg = box(.025, h*.62, .025, m.black, Math.cos(a)*.28, 0, Math.sin(a)*.28, g); leg.rotation.z = Math.cos(a)*.38; leg.rotation.x = -Math.sin(a)*.38; }
-  box(.03, h, .03, m.black, 0, 0, 0, g);
-}
-function softbox(x, z, ry, deep) {
-  const g = grp(x, z, ry); tripodLegs(g, 1.75);
-  const sb = mesh(new T.CylinderGeometry(deep ? .45 : .62, .14, deep ? .7 : .35, 8), [m.black, m.lamp, m.black], 0, 1.95, 0, g);
-  sb.rotation.x = -PI/2 + .12;
-}
-function ledPanel(x, z, ry) { const g = grp(x, z, ry); tripodLegs(g, 1.6); box(.3, .6, .06, m.black, 0, 1.6, 0, g); box(.26, .54, .01, m.lamp, 0, 1.63, -.035, g); }
-function camTripod(x, z, ry) {
-  const g = grp(x, z, ry); tripodLegs(g, 1.35); box(.16, .12, .22, m.black, 0, 1.35, 0, g);
-  const lens = cyl(.05, .05, .14, m.black, 0, 1.36, -.16, g); lens.rotation.x = PI/2; lens.position.y = 1.41;
-}
-function tvStand(x, z, ry, w=1.45) { const g = grp(x, z, ry); box(.7, .05, .6, m.black, 0, 0, 0, g); box(.08, 1.2, .08, m.black, 0, 0, 0, g); box(w, w*.58, .06, m.screen, 0, 1.0, 0, g); }
-function plant(x, z) {
-  cyl(.28, .28, .7, m.black, x, 0, z, null, 24);
-  for (let i = 0; i < 11; i++) {
-    const a = i*2.4, f = box(.08, 1.6, .02, m.leaf, x, .6, z); f.rotation.set(Math.sin(a)*.5, a, Math.cos(a)*.5);
-  }
-}
-function curtain(x0, z0, x1, z1) {
-  const L = Math.hypot(x1-x0, z1-z0), g = new T.PlaneGeometry(L, 2.6, 90, 1), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i)*11)*.05);
-  g.computeVertexNormals(); const me = mesh(g, m.curtain, (x0+x1)/2, 1.33, (z0+z1)/2); me.rotation.y = -Math.atan2(z1-z0, x1-x0);
-}
+<section id="kurser" class="alt">
+ <div class="wrap">
+  <h2>Kurser och upplägg</h2>
+  <p class="intro">Tre år, 180 hp. Fyra läsperioder per år, med två kurser per period under de första två åren. Planen är preliminär.</p>
+  <p class="legend"><span class="tag ny">Ny</span> ny kurs för programmet &nbsp; <span class="tag">KP</span> återanvänd från kurspaket &nbsp; <span class="tag">DIPT</span> institutionens kurs</p>
 
-/* ---------- build ---------- */
-function build() {
-  /* floors */
-  const fl = mesh(new T.PlaneGeometry(25, 27), m.floor, -3.5, 0, 7.25); fl.rotation.x = -PI/2;
-  const c1 = mesh(new T.PlaneGeometry(7.5, 19.5), m.carpet, 3.75, .004, 9.75); c1.rotation.x = -PI/2;
-  const sh = new T.Shape(); H428.forEach(([x, z], i) => i ? sh.lineTo(x, -z) : sh.moveTo(x, -z));
-  const c2 = mesh(new T.ShapeGeometry(sh), m.studioFloor, 0, .004, 0); c2.rotation.x = -PI/2;
+  <div class="year">
+   <h3>Utbildningsår 1</h3>
+   <div class="tw"><table>
+    <tr><th>Kurs</th><th>HP</th><th class="c">LP1</th><th class="c">LP2</th><th class="c">LP3</th><th class="c">LP4</th></tr>
+    <tr><td><span class="tag">KP</span>Programmering och problemlösning i Python</td><td class="hp">7,5</td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Utvecklingsmiljö, Git, terminal, webb, Claude/Codex</td><td class="hp">7,5</td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag">KP</span>Objektorienterad programmering i C#</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>OS, nycklar, intrång, säkerhet, skydd</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag">KP</span>Databasteknik</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Klient/server/databas</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+    <tr><td><span class="tag">KP</span>Algoritmer och datastrukturer</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Projektkurs inom domän (hårdvara, OS, nätverk)</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td></tr>
+   </table></div>
+  </div>
 
-  /* H430 + H429 (x 0..7.5, z 0..19.5), glazed corridor wall at x = 0 */
-  wallGaps('x', 0, 0, 7.5, []);                         /* north wall of H430, faces the lounge */
-  wall(0, 10, 7.5, 10);                                 /* between H430 and H429 */
-  wall(0, 19.5, 7.5, 19.5);                             /* south wall */
-  wall(7.5, 0, 7.5, 19.5);                              /* outer wall with windows */
-  for (const [z0, z1, dz0, dz1] of [[0, 10, .8, 1.8], [10, 19.5, 10.6, 11.6]]) {
-    wallGaps('z', 0, z0, z1, [[dz0, dz1]], .9);
-    for (const [a, b] of [[z0, dz0], [dz1, z1]]) {
-      const gl = box(.03, 1.4, b - a, m.glass, 0, .9, (a + b)/2); items.push(gl);
-      const top = box(TH, .4, b - a, m.wall, 0, 2.3, (a + b)/2); items.push(top);
-      for (let z = a; z <= b + .01; z += (b - a)/Math.max(1, Math.round((b - a)/1.8))) { const mu = box(.06, 1.4, .05, m.frame, 0, .9, z); items.push(mu); }
-    }
-  }
-  /* frosted band text on the glass */
-  for (const [z, txt] of [[5.8, 'H430 · Utmaningsstudio A'], [15.4, 'H429 · Utmaningsstudio B']]) {
-    plane(4.2, .32, tex(1400, 108, (c, w, h) => { c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(0, 0, w, h); c.fillStyle = '#0f4c5c'; c.font = '700 64px "Inter Tight",sans-serif'; c.fillText(txt, 30, 78); }), -.03, 1.55, z, -PI/2);
-  }
-  /* windows on the east wall */
-  for (const z of [1.5, 3.9, 6.3, 8.7, 11.4, 13.8, 16.2, 18.4]) {
-    const pn = mesh(new T.PlaneGeometry(1.9, 1.35), m.pane, 7.43, 1.65, z); pn.rotation.y = -PI/2; items.push(pn);
-    for (const dz of [-.97, 0, .97]) items.push(box(.06, 1.4, .05, m.frame, 7.42, .95, z + dz));
-    for (const y of [.93, 2.33]) items.push(box(.06, .05, 1.99, m.frame, 7.42, y, z));
-    box(.08, .45, 1.8, m.white, 7.38, .3, z);         /* radiator */
-  }
+  <div class="year">
+   <h3>Utbildningsår 2</h3>
+   <div class="tw"><table>
+    <tr><th>Kurs</th><th>HP</th><th class="c">LP1</th><th class="c">LP2</th><th class="c">LP3</th><th class="c">LP4</th></tr>
+    <tr><td><span class="tag ny">Ny</span>Problemlösning inom marinteknik <small>(LP1–LP2)</small></td><td class="hp">15</td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Mobila applikationer</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Diskret matematik och algoritmer</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Individuellt projekt (säkerhetskritisk mjukvara)</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Analys av system (skrivkurs)</td><td class="hp">7,5</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Litet gruppprojekt mot samarbetspartner <small>(LP3–LP4)</small></td><td class="hp">15</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td></tr>
+   </table></div>
+  </div>
 
-  /* corridor + H428 (x -8.4..-2.4, z 5..14); corridor west wall at x = -2.4 */
-  wallGaps('z', -2.4, -5.5, 13.77, [[11.9, 12.9]]);       /* corridor west wall; H428 door near its south end */
-  const [ne, se, sw, nw] = H428; wall(...ne, ...nw); wall(...nw, ...sw); wall(...sw, ...se);   /* H428 outer walls, inner walls removed */
-  const DZ = 13.85;
-  wall(-2.4, DZ, -2.15, DZ); wall(-.25, DZ, 0, DZ);        /* stubs either side of the double doors */
-  lintel(-2.15, DZ, -.25, DZ, 2.1);
-  for (const x of [-1.675, -.725]) { const d = box(.93, 2.08, .04, m.glass, x, 0, DZ); items.push(d); for (const dx of [-.45, .45]) items.push(box(.05, 2.08, .06, m.frame, x + dx, 0, DZ)); items.push(box(.93, .06, .06, m.frame, x, 2.04, DZ)); }
+  <div class="year">
+   <h3>Utbildningsår 3</h3>
+   <div class="tw"><table>
+    <tr><th>Kurs</th><th>HP</th><th class="c">LP1</th><th class="c">LP2</th><th class="c">LP3</th><th class="c">LP4</th></tr>
+    <tr><td>Valbar kurs</td><td class="hp">7,5</td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Forskningsmetodik i datavetenskaper</td><td class="hp">7,5</td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Valbar kurs</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td>Valbar kurs</td><td class="hp">7,5</td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td><span class="tag ny">Ny</span>Stort projekt i grupp mot samarbetspartner <small>(LP3–LP4)</small></td><td class="hp">15</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+    <tr><td><span class="tag">DIPT</span>Examensarbete i programvaruteknik <small>(LP3–LP4)</small></td><td class="hp">15</td><td class="c"></td><td class="c"></td><td class="c"><i class="dot"></i></td><td class="c"></td></tr>
+   </table></div>
+  </div>
+  <p class="caption">Kurser på 15 hp löper över två läsperioder. Fler valbara kurser tillkommer.</p>
 
-  /* partner wall along the corridor (x = -2.4, z 0..11.8) */
-  const partners = tex(4096, 760, (c, w, h) => {
-    c.fillStyle = '#0f4c5c'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#e8613c'; c.fillRect(70, 120, 120, 14);
-    c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Kandidatprogram · utmaningsbaserat lärande', 70, 95);
-    c.font = '800 104px "Inter Tight",sans-serif'; ['AI och Totalförsvar', 'och samhällskritisk', 'mjukvara'].forEach((l, i) => c.fillText(l, 70, 270 + i*118));
-    c.font = '400 34px Inter,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('Studenter löser verkliga utmaningar tillsammans med våra partner', 70, 680);
-    const groups = [['Företag', ['NKT', 'Roxtec', 'Lysa'], 1380], ['Myndigheter', ['Försäkringskassan', 'Kustbevakningen', 'Boverket'], 2700]];
-    for (const [head, names, x0] of groups) {
-      c.fillStyle = '#fff'; c.font = '700 46px "Inter Tight",sans-serif'; c.fillText(head, x0, 110);
-      names.forEach((n, i) => {
-        const x = x0 + (i % 3) * 430 - (head === 'Myndigheter' ? 0 : 0), y = 160;
-        c.fillStyle = '#fff'; c.fillRect(x, y, 400, 470);
-        c.fillStyle = '#e8613c'; c.fillRect(x, y + 440, 400, 30);
-        c.fillStyle = '#132a2e'; c.textAlign = 'center';
-        c.font = '800 ' + (n.length > 12 ? 44 : 78) + 'px "Inter Tight",sans-serif'; c.fillText(n, x + 200, y + 250);
-        c.font = '500 26px Inter,sans-serif'; c.fillStyle = '#6b7a78'; c.fillText('logotyp här', x + 200, y + 320); c.textAlign = 'left';
-      });
-    }
-  });
-  plane(11.8, 2.2, partners, -2.32, 1.4, 5.9, PI/2);
-  for (let z = .8; z < 11.6; z += 2.2) { const sp = box(.18, .06, .12, m.black, -2.25, 2.55, z); items.push(sp); }   /* wall-washer spots */
+  <h3 class="sep">Valbara kurser</h3>
+  <div class="tw"><table>
+   <tr><th>Ämne</th><th>Kurs</th><th>HP</th></tr>
+   <tr><td>Matematik</td><td>Numeriska metoder och modellering</td><td class="hp">7,5</td></tr>
+   <tr><td>Matematik</td><td>Kryptering och kodningsteori</td><td class="hp">7,5</td></tr>
+   <tr><td>Matematik/AI</td><td>Tillämpad matematik för AI</td><td class="hp">7,5</td></tr>
+   <tr><td>AI</td><td>AI teori och praktik</td><td class="hp">7,5</td></tr>
+   <tr><td>Industriell ekonomi</td><td>Startups och produktledning inom mjukvara</td><td class="hp">7,5</td></tr>
+   <tr><td>Fler ämnen</td><td>Fler kurser planeras, inte nödvändigtvis om programmering</td><td class="hp">–</td></tr>
+  </table></div>
+ </div>
+</section>
 
-  /* ceiling (shown only at eye level) */
-  const ceil = new T.Group(); scene.add(ceil);
-  const cg = new T.PlaneGeometry(25, 27); const ce = mesh(cg, m.ceiling, -3.5, H, 7.25, ceil); ce.rotation.x = PI/2;
-  for (let x = -14.8; x < 8; x += 2.4) for (let z = -4.5; z < 20; z += 2.4) { const lp = mesh(new T.PlaneGeometry(.6, .6), m.lamp, x, H - .01, z, ceil); lp.rotation.x = PI/2; }
-  ceil.visible = false;
+<section id="partners">
+ <div class="wrap">
+  <h2>Samarbetspartners</h2>
+  <p class="intro">Varje ny kurs ska innehålla studentprojekt och material från våra partners. Du arbetar med problem som någon faktiskt behöver lösa.</p>
+  <h3>I dialog med programmet</h3>
+  <ul class="partners">
+   <li><b>Blekingetrafiken</b><span>Näringsliv</span></li>
+   <li><b>Boverket</b><span>Näringsliv</span></li>
+   <li><b>Kustbevakningen</b><span>Näringsliv</span></li>
+   <li><b>Svenska kraftnät</b><span>Näringsliv</span></li>
+   <li><b>Marinteknik</b><span>BTH</span></li>
+   <li><b>Industriell ekonomi</b><span>BTH</span></li>
+   <li><b>Hälsa</b><span>BTH</span></li>
+  </ul>
+  <h3 class="sep">Planerade kontakter</h3>
+  <ul class="partners">
+   <li class="plan"><b>SAAB</b><span>Näringsliv</span></li>
+   <li class="plan"><b>Försvarsmakten</b><span>Näringsliv</span></li>
+   <li class="plan"><b>Regionen</b><span>Näringsliv</span></li>
+   <li class="plan"><b>NKT</b><span>Näringsliv</span></li>
+   <li class="plan"><b>LYSA</b><span>Näringsliv</span></li>
+   <li class="plan"><b>Kick Capital</b><span>BTH</span></li>
+   <li class="plan"><b>Tech Tank</b><span>BTH</span></li>
+  </ul>
+ </div>
+</section>
 
-  /* lounge north of H430 (existing) */
-  sofa(2.6, -1.3, N, m.darkSofa); sofa(2.6, -3.9, S, m.darkSofa); box(1.4, .02, .8, m.white, 2.6, .72, -2.6); cyl(.03, .03, .72, m.metal, 2.6, 0, -2.6);
-  sofa(5.6, -2.6, W, m.darkSofa, 1.6);
-  plant(.6, -.6); box(.6, 1.05, .6, m.black, 1.35, 0, -.55);   /* plant in barrel, copier */
+<section class="pink" id="distans">
+ <div class="wrap split">
+  <div>
+   <h2>Campus och distans går skilda vägar</h2>
+   <p>Det nya campusprogrammet får ett helt nytt upplägg och samkörs inte med distansprogrammet. Vi vill öka närvaron på campus, och samkörning skulle kunna minska den.</p>
+  </div>
+  <div>
+   <ul class="check">
+    <li>Kurspaketet Programmering återanvänds som vanligt.</li>
+    <li>Kurspaketen Frontend och Backend används inte i campusprogrammet.</li>
+    <li>Vi utvärderar om enstaka kurser därifrån kan anpassas och köras enbart på campus i år 1–2.</li>
+    <li>I termin 5 kan valbara kurser från kurspaket Backend erbjudas, då helt på distans.</li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-  /* H430: four pods + challenge wall */
-  const challenge = tex(2048, 420, (c, w, h) => {
-    c.fillStyle = '#fbfbf9'; c.fillRect(0, 0, w, h); c.fillStyle = '#0f4c5c'; c.font = '800 54px "Inter Tight",sans-serif'; c.fillText('Utmaningsväggen', 40, 70);
-    const cols = ['Utmaning', 'Insikter', 'Idéer', 'Prototyp', 'Test'], sw = ['#ffd84d', '#ff9f80', '#9fe0c9', '#a8c8ff', '#f6b6e1'];
-    cols.forEach((t, i) => { const x = 40 + i*400; c.fillStyle = '#1b2a2c'; c.font = '600 34px Inter,sans-serif'; c.fillText(t, x, 130); c.fillStyle = '#c9d0ce'; c.fillRect(x - 12, 100, 3, 300);
-      for (let k = 0; k < 6; k++) { c.fillStyle = sw[(i + k) % 5]; c.fillRect(x + (k % 3)*115, 160 + Math.floor(k/3)*115, 100, 100); } });
-  });
-  const cw = plane(6.4, 1.3, challenge, 3.75, 1.5, .08, 0); items.push(box(6.5, .04, .1, m.metal, 3.75, .82, .1));
-  pod(2.2, 3.6, m.teal, '#0f4c5c', 'NKT');             pod(5.4, 3.6, m.sand, '#a7762f', 'Roxtec');
-  pod(2.2, 8.0, m.sage, '#4f6b4c', 'Försäkringskassan'); pod(5.4, 8.0, m.coral, '#c44a28', 'Kustbevakningen');
-  whiteboard(2.2, 5.65, N, 2.3, 'Sprint 3'); whiteboard(5.4, 5.65, N, 2.3, 'Användarbehov');
+<section class="cta">
+ <div class="wrap">
+  <h2>Vill du vara med och bygga det här?</h2>
+  <p>Programmet är under utveckling och namnet är preliminärt. Är du student, organisation eller samarbetspartner och vill veta mer hör du av dig till Webb-teamet.</p>
+  <a class="btn" href="https://www.bth.se/">Till bth.se</a>
+ </div>
+</section>
+</main>
 
-  /* H429: two pods + pitch & demo zone */
-  pod(2.2, 13.4, m.sand, '#a7762f', 'Lysa'); pod(5.4, 13.4, m.teal, '#0f4c5c', 'Boverket');
-  whiteboard(3.8, 15.3, N, 2.6, 'Retro');
-  const big = box(2.4, 1.38, .08, m.screen, 3.75, 1.0, 19.38);
-  plane(2.3, 1.3, tex(1024, 580, (c, w, h) => { c.fillStyle = '#0f4c5c'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Demo-dag', 60, 120); c.font = '800 84px "Inter Tight",sans-serif'; c.fillText('Pitch & demo', 60, 240); c.fillStyle = '#e8613c'; c.fillRect(60, 290, 220, 14); }), 3.75, 1.69, 19.33, PI);
-  for (const [x, mat] of [[1.2, m.coral], [1.9, m.teal], [5.6, m.teal], [6.3, m.coral]]) { const ap = box(.6, 1.6, .05, mat, x, .7, 19.4); items.push(ap); }
-  for (const z of [16.6, 17.6]) { box(3.2, .45, .45, m.oak, 3.75, 0, z); }
-  box(.45, .04, 3.0, m.oak, 7.15, 1.05, 17.3); for (const z of [16.2, 17.0, 17.8, 18.6]) { cyl(.18, .18, .04, m.black, 6.7, .72, z, null, 16); cyl(.025, .025, .72, m.metal, 6.7, 0, z); }
-
-  /* H428: video studio, all furniture reused from H429. Local frame: u runs east->west along the room, v north->south */
-  const at = (u, v) => [ne[0] + u*U[0] + v*V[0], ne[1] + u*U[1] + v*V[1]];
-  const face = (d) => Math.atan2(-d[0], -d[1]);
-  const FW = face(U), FE = face([-U[0], -U[1]]), FS = face(V), FN = face([-V[0], -V[1]]);
-  curtain(...at(13.45, .25), ...at(13.13, 5.4));
-  sofa(...at(12.7, 2.8), FE, m.sofaGrey, 2.2); ovalTable(...at(11.65, 2.8), .45, .75, .45);
-  armchair(...at(11.6, 4.5), FE + .7);
-  { const [x, z] = at(12.8, 4.6); box(.45, .55, .45, m.oak, x, 0, z); cyl(.1, .14, .08, m.green, x, .62, z); }   /* banker's lamp */
-  { const [x, z] = at(11.4, .9); highTable(x, z); laptop(x, z, FE); box(.5, .12, .4, m.oak, x, 0, z); }
-  softbox(...at(8.9, .9), FW + .45); softbox(...at(8.9, 4.7), FW - .45); softbox(...at(7.7, 2.8), FW, true);
-  ledPanel(...at(13.1, .6), FE + .8); ledPanel(...at(12.9, 5.1), FE - .8);
-  camTripod(...at(9.3, 2.2), FW); camTripod(...at(9.3, 3.4), FW);
-  tvStand(...at(9.0, .35), FW + .5, 1.2); tvStand(...at(9.0, 5.25), FW - .5, 1.2);
-  { const g = grp(...at(5.4, 1.4), FW);                     /* control desk with the mixer, operator looks at the set */
-    box(1.6, .04, .8, m.felt, 0, .72, 0, g); for (const dx of [-.7, .7]) for (const dz of [-.3, .3]) box(.04, .72, .04, m.metal, dx, 0, dz, g);
-    box(.5, .08, .35, m.blue, -.3, .74, .05, g); box(.8, .5, .05, m.screen, .3, 1.0, -.25, g); }
-  chair(...at(4.6, 1.0), FW, m.coral); chair(...at(4.6, 1.8), FW, m.green);
-  { const g = grp(...at(2.6, .3), FS); box(1.8, .5, .45, m.oak, 0, 0, 0, g); box(1.9, 1.1, .06, m.screen, 0, .55, .05, g); }   /* the big TV from H429, distance-teaching corner */
-  { const g = grp(...at(2.6, 1.9), FN); box(1.6, .04, .8, m.oak, 0, .72, 0, g); for (const dx of [-.7, .7]) for (const dz of [-.3, .3]) box(.04, .72, .04, m.metal, dx, 0, dz, g); }
-  chair(...at(2.2, 2.6), FN); chair(...at(3.0, 2.6), FN);
-  { const g = grp(...at(4.0, 5.25), FN); box(1.0, 1.8, .4, m.oak, 0, 0, 0, g); }   /* equipment shelf */
-  { const [x, z] = at(6.8, 4.2); box(1.1, 1.6, .05, m.felt, x, .2, z).rotation.y = FW + .3; }   /* acoustic screen */
-  { const [x, z] = at(6.2, 5.1); cyl(.2, .16, .35, m.white, x, 0, z, null, 16); for (let i = 0; i < 7; i++) { const f = box(.25, .02, .12, m.leaf, x, .45 + i*.05, z); f.rotation.y = i*1.1; } }
-  for (const [u, v] of [[4.5, 2.8], [10.3, 2.8]]) { const [x, z] = at(u, v); const pl = new T.PointLight(0xfff1dd, .45, 9); pl.position.set(x, 2.4, z); scene.add(pl); }
-
-  /* labels */
-  label('H430', '#0f4c5c', 3.75, 4.2, 5); label('H429', '#c44a28', 3.75, 4.2, 15); label('H428 studio', '#4b2a7a', -8.4, 4.2, 12.8); label('Partner wall', '#0f4c5c', -1.2, 3.6, 2);
-
-  scene.traverse(o => { if (o.isMesh && o.material !== m.glass && o.material !== m.pane && !ceil.children.includes(o)) { o.castShadow = true; o.receiveShadow = true; } });
-  return ceil;
-}
-
-/* ---------- views ---------- */
-const views = [
-  {id:'overview', name:'Overview', pos:[6, 22, 31], look:[-3.8, 0, 8],
-   h:'The whole floor', p:'Corridor, partner wall and the three rooms. Walls are cut down so you can see in; zoom into a room to see it at full height.',
-   li:['H430 and H429 become open-plan challenge studios with six group pods', 'H428 becomes the windowless video studio', 'The corridor\'s west wall shows the programme and its partners']},
-  {id:'p2', name:'Photo 2 · corridor', eye:true, pos:[-1.2, 1.6, -3.8], look:[-1.1, 1.3, 16],
-   h:'Corridor, facing south', p:'Same spot as your photo 2. The lounge stays on the left. The rooms get glass walls onto the corridor so the work is visible, and the right-hand wall becomes the partner wall.'},
-  {id:'p3', name:'Photo 3 · H430', eye:true, pos:[.6, 1.6, 9.5], look:[4.4, 1.15, 0],
-   h:'H430, from the south-west corner', p:'Four pods of six, each owned by one challenge partner, with a shared screen at the head of the table. Double-sided whiteboards split the room into two quieter halves. The north wall, where the green screen stands today, becomes the challenge wall.'},
-  {id:'p4', name:'Photo 4 · H429', eye:true, pos:[.6, 1.6, 19.1], look:[4.4, 1.15, 10],
-   h:'H429, from the south-west corner', p:'Two pods at the north end. The south half is a pitch & demo zone: a big screen, benches for a group presentation, and a standing bar along the windows.'},
-  {id:'p5', name:'Photo 5 · H429', eye:true, pos:[3.75, 1.6, 10.6], look:[3.75, 1.05, 19.5],
-   h:'H429, facing south', p:'Where the green curtain hangs today. The curtain, lights and talk-show set move to H428, which frees the whole room for students.'},
-  {id:'h428', name:'H428 studio', eye:true, pos:[-3.2, 1.75, 9.3], look:[-13.6, 1.0, 15.6],
-   h:'H428, the new video studio', p:'About 13 m long and 5.6 m deep (about 70 m²) with the inner walls removed. No windows, so the light can be fully controlled. The recording set is at the far west end, with a control desk and a distance-teaching corner nearer the door. Everything here comes from H429:',
-   li:['Green curtain on the west wall', 'Talk set: grey sofa, oval table, green armchair, banker\'s lamp', 'Presenter high table with laptop', 'Two octagon softboxes, the deep softbox, two LED panels', 'Two camera tripods, screens on stands', 'Control desk with the Yamaha mixer, shelf, acoustic screen']},
-  {id:'partners', name:'Partner wall', eye:true, pos:[-.25, 1.6, -.6], look:[-2.4, 1.45, 6.2],
-   h:'Partner wall', p:'About 12 m of printed wall along the corridor on the way into the studios: the programme title, then the companies (NKT, Roxtec, Lysa) and the agencies (Försäkringskassan, Kustbevakningen, Boverket). Each pod screen also names its challenge partner.'}
-];
-const vbox = document.getElementById('views'), info = document.getElementById('info');
-const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
-vbox.innerHTML = views.map(v => `<button type="button" id="v-${v.id}" aria-pressed="false">${esc(v.name)}</button>`).join('');
-
-/* ---------- controls ---------- */
-const target = new T.Vector3(), sph = new T.Spherical();
-function syncSph() { sph.setFromVector3(camera.position.clone().sub(target)); }
-function apply() { sph.phi = Math.min(Math.max(sph.phi, .05), PI - .05); sph.radius = Math.min(Math.max(sph.radius, .3), 70); camera.position.copy(target).add(new T.Vector3().setFromSpherical(sph)); camera.lookAt(target); dirty = true; }
-let tween = null, dirty = true;
-function go(v, instant) {
-  const p = new T.Vector3(...v.pos), l = new T.Vector3(...v.look);
-  const tg = v.eye ? p.clone().add(l.clone().sub(p).normalize().multiplyScalar(1.2)) : l;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (instant || reduce) { camera.position.copy(p); target.copy(tg); syncSph(); apply(); }
-  else tween = {t0: performance.now(), p0: camera.position.clone(), g0: target.clone(), p1: p, g1: tg};
-  for (const b of vbox.children) b.setAttribute('aria-pressed', String(b.id === 'v-' + v.id));
-  info.innerHTML = `<h2>${esc(v.h)}</h2><p>${esc(v.p)}</p>` + (v.li ? `<ul>${v.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
-  try { if (location.hash.slice(1) !== v.id) history.replaceState(null, '', '#' + v.id); } catch (err) {}
-}
-vbox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(views.find(v => 'v-' + v.id === b.id)); });
-
-const ptrs = new Map(); let pinch0 = 0, mid0 = null;
-function pan(dx, dy) {
-  const s = sph.radius * .0016 + .002, right = new T.Vector3().setFromMatrixColumn(camera.matrix, 0), up = new T.Vector3().setFromMatrixColumn(camera.matrix, 1);
-  target.addScaledVector(right, -dx*s).addScaledVector(up, dy*s); apply();
-}
-canvas.addEventListener('contextmenu', e => e.preventDefault());
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY, b:e.button, shift:e.shiftKey}); tween = null;
-  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x-b.x, a.y-b.y); mid0 = {x:(a.x+b.x)/2, y:(a.y+b.y)/2}; } });
-canvas.addEventListener('pointermove', e => {
-  const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (ptrs.size === 1) {
-    if (p.b === 2 || p.shift) pan(dx, dy);
-    else { sph.theta -= dx*.005; sph.phi -= dy*.005; apply(); }
-  } else if (ptrs.size === 2) {
-    const [a, b] = [...ptrs.values()], d = Math.hypot(a.x-b.x, a.y-b.y), mid = {x:(a.x+b.x)/2, y:(a.y+b.y)/2};
-    if (pinch0) { sph.radius *= pinch0 / d; } pinch0 = d;
-    if (mid0) pan(mid.x - mid0.x, mid.y - mid0.y); mid0 = mid; apply();
-  }
-});
-const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) { pinch0 = 0; mid0 = null; } };
-canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-canvas.addEventListener('wheel', e => { e.preventDefault(); tween = null;
-  if (sph.radius < 1.6 && e.deltaY < 0) { const f = new T.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize().multiplyScalar(.4); target.add(f); }   /* walk forward at eye level */
-  else sph.radius *= 1 + Math.sign(e.deltaY)*.1;
-  apply(); }, {passive:false});
-
-/* ---------- high-resolution still ---------- */
-document.getElementById('snap').addEventListener('click', () => {
-  const max = Math.min(3840, renderer.capabilities.maxTextureSize || 4096), w = max, h = Math.round(max * 9 / 16);
-  const pr = renderer.getPixelRatio();
-  try {
-    renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    renderer.render(scene, camera);
-    document.getElementById('shotimg').src = canvas.toDataURL('image/jpeg', .93);
-    document.getElementById('shotcap').textContent = `${w} × ${h} px. Right-click the image and choose Save image (on a phone: press and hold).`;
-  } catch (err) { document.getElementById('shotcap').textContent = 'This browser could not make the image. A screenshot of the model works too.'; }
-  renderer.setPixelRatio(pr); resize();
-  document.getElementById('shot').classList.add('on'); document.getElementById('shotclose').focus();
-});
-document.getElementById('shotclose').addEventListener('click', () => { document.getElementById('shot').classList.remove('on'); document.getElementById('snap').focus(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('shot').classList.remove('on'); });
-
-/* ---------- run ---------- */
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); dirty = true; }
-addEventListener('resize', resize);
-const ready = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
-ready.then(() => Promise.all(['800 40px "Inter Tight"', '600 40px Inter', '400 30px Inter'].map(f => document.fonts.load(f).catch(() => {})))).then(() => {
-  const ceil = build(); resize();
-  const start = views.find(v => v.id === location.hash.slice(1)) || views[0]; go(start, true);
-  addEventListener('hashchange', () => { const v = views.find(x => x.id === location.hash.slice(1)); if (v) go(v); });
-  load.remove();
-  let cut = null;
-  (function loop(now) {
-    if (tween) {
-      const k = Math.min(1, (now - tween.t0) / 1100), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
-      camera.position.lerpVectors(tween.p0, tween.p1, e); target.lerpVectors(tween.g0, tween.g1, e); camera.lookAt(target);
-      if (k === 1) { tween = null; syncSph(); } dirty = true;
-    }
-    const low = camera.position.y < 2.55, high = camera.position.y > 4.5;
-    if (high !== cut) { cut = high; for (const w of walls) w.scale.y = high ? .4 : 1; for (const it of items) it.visible = !high; dirty = true; }
-    if (ceil.visible !== low) { ceil.visible = low; for (const l of labels) l.visible = !low; dirty = true; }
-    if (dirty) { renderer.render(scene, camera); dirty = false; }
-    requestAnimationFrame(loop);
-  })(performance.now());
-});
-}
-</script>
+<footer>
+ <div class="wrap">
+  <img src="assets/bth-logo.svg" alt="Blekinge Tekniska Högskola">
+  <p>Campus 2028 · Webb-teamet · Utkast, version 1.0 · Allt innehåll är preliminärt.</p>
+ </div>
+</footer>
 </body>
 </html>
