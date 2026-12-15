@@ -55,11 +55,11 @@ h1{font:800 22px/1.1 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
 <div id="load">Building the model…</div>
 <section class="card" aria-label="Views and notes">
  <h1>Hus H plan 4: challenge studios</h1>
- <p class="sub">Proposal for the bachelor's programme <b>AI och Totalförsvar och samhällskritisk mjukvara</b></p>
+ <p class="sub">Studios for the programme <b>AI-accelererad Innovation</b></p>
  <div class="views" id="views" role="group" aria-label="Camera views"></div>
  <button type="button" class="snap" id="snap">High-resolution image of this view</button>
  <div id="info" aria-live="polite"></div>
- <p class="note">Concept model. Room sizes are estimated from your photos and the evacuation plan, not measured. Partner panels show names only; swap in the official logo files once each partner has approved their use.</p>
+ <p class="note">Concept model. Room sizes are approximate.</p>
 </section>
 <div id="shot" role="dialog" aria-label="High-resolution image"><img id="shotimg" alt="High-resolution render of the current view"><p id="shotcap">Right-click the image and choose Save image (on a phone: press and hold).</p><button type="button" id="shotclose">Close</button></div>
 <div class="hint">Drag to look around · scroll or pinch to zoom · right-drag or two fingers to pan</div>
@@ -285,10 +285,10 @@ function build() {
   const partners = tex(4096, 760, (c, w, h) => {
     c.fillStyle = '#0f4c5c'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#e8613c'; c.fillRect(70, 120, 120, 14);
-    c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Kandidatprogram · utmaningsbaserat lärande', 70, 95);
-    c.font = '800 104px "Inter Tight",sans-serif'; ['AI och Totalförsvar', 'och samhällskritisk', 'mjukvara'].forEach((l, i) => c.fillText(l, 70, 270 + i*118));
-    c.font = '400 34px Inter,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('Studenter löser verkliga utmaningar tillsammans med våra partner', 70, 680);
-    const groups = [['Företag', ['NKT', 'Roxtec', 'Lysa'], 1380], ['Myndigheter', ['Försäkringskassan', 'Kustbevakningen', 'Boverket'], 2700]];
+    c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Campusprogram · 180 hp', 70, 95);
+    c.font = '800 104px "Inter Tight",sans-serif'; ['AI-accelererad', 'Innovation', ''].forEach((l, i) => c.fillText(l, 70, 270 + i*118));
+    c.font = '400 34px Inter,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('Studenter bygger lösningar tillsammans med verkliga aktörer', 70, 680);
+    const groups = [['Samhällsaktörer', ['Blekingetrafiken', 'Svenska kraftnät'], 1380], ['Myndigheter', ['Kustbevakningen', 'Boverket'], 2700]];
     for (const [head, names, x0] of groups) {
       c.fillStyle = '#fff'; c.font = '700 46px "Inter Tight",sans-serif'; c.fillText(head, x0, 110);
       names.forEach((n, i) => {
@@ -323,12 +323,12 @@ function build() {
       for (let k = 0; k < 6; k++) { c.fillStyle = sw[(i + k) % 5]; c.fillRect(x + (k % 3)*115, 160 + Math.floor(k/3)*115, 100, 100); } });
   });
   const cw = plane(6.4, 1.3, challenge, 3.75, 1.5, .08, 0); items.push(box(6.5, .04, .1, m.metal, 3.75, .82, .1));
-  pod(2.2, 3.6, m.teal, '#0f4c5c', 'NKT');             pod(5.4, 3.6, m.sand, '#a7762f', 'Roxtec');
-  pod(2.2, 8.0, m.sage, '#4f6b4c', 'Försäkringskassan'); pod(5.4, 8.0, m.coral, '#c44a28', 'Kustbevakningen');
+  pod(2.2, 3.6, m.teal, '#0f4c5c', 'Blekingetrafiken');             pod(5.4, 3.6, m.sand, '#a7762f', 'Svenska kraftnät');
+  pod(2.2, 8.0, m.sage, '#4f6b4c', 'Boverket'); pod(5.4, 8.0, m.coral, '#c44a28', 'Kustbevakningen');
   whiteboard(2.2, 5.65, N, 2.3, 'Sprint 3'); whiteboard(5.4, 5.65, N, 2.3, 'Användarbehov');
 
   /* H429: two pods + pitch & demo zone */
-  pod(2.2, 13.4, m.sand, '#a7762f', 'Lysa'); pod(5.4, 13.4, m.teal, '#0f4c5c', 'Boverket');
+  pod(2.2, 13.4, m.sand, '#a7762f', 'Marinteknik'); pod(5.4, 13.4, m.teal, '#0f4c5c', 'Hälsa');
   whiteboard(3.8, 15.3, N, 2.6, 'Retro');
   const big = box(2.4, 1.38, .08, m.screen, 3.75, 1.0, 19.38);
   plane(2.3, 1.3, tex(1024, 580, (c, w, h) => { c.fillStyle = '#0f4c5c'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Demo-dag', 60, 120); c.font = '800 84px "Inter Tight",sans-serif'; c.fillText('Pitch & demo', 60, 240); c.fillStyle = '#e8613c'; c.fillRect(60, 290, 220, 14); }), 3.75, 1.69, 19.33, PI);
@@ -385,7 +385,7 @@ const views = [
    h:'H428, the new video studio', p:'About 13 m long and 5.6 m deep (about 70 m²) with the inner walls removed. No windows, so the light can be fully controlled. The recording set is at the far west end, with a control desk and a distance-teaching corner nearer the door. Everything here comes from H429:',
    li:['Green curtain on the west wall', 'Talk set: grey sofa, oval table, green armchair, banker\'s lamp', 'Presenter high table with laptop', 'Two octagon softboxes, the deep softbox, two LED panels', 'Two camera tripods, screens on stands', 'Control desk with the Yamaha mixer, shelf, acoustic screen']},
   {id:'partners', name:'Partner wall', eye:true, pos:[-.25, 1.6, -.6], look:[-2.4, 1.45, 6.2],
-   h:'Partner wall', p:'About 12 m of printed wall along the corridor on the way into the studios: the programme title, then the companies (NKT, Roxtec, Lysa) and the agencies (Försäkringskassan, Kustbevakningen, Boverket). Each pod screen also names its challenge partner.'}
+   h:'Partner wall', p:'About 12 m of printed wall along the corridor on the way into the studios: the programme title, then the partners (Blekingetrafiken, Svenska kraftnät, Kustbevakningen, Boverket). Each pod screen also names its challenge partner.'}
 ];
 const vbox = document.getElementById('views'), info = document.getElementById('info');
 const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));

@@ -48,6 +48,7 @@ h3{font-size:1.2rem;margin:0 0 6px;color:var(--teal-d)}
 .card:nth-child(3n+2){border-top-color:var(--peach)}
 .card:nth-child(3n){border-top-color:#e9a79a}
 .card p{margin:0}
+.card .n{margin-bottom:4px}
 .card .n{font-weight:700;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:8px}
@@ -91,3 +92,5 @@ h3.sep{margin:36px 0 14px}
 footer{background:var(--teal-d);color:#c5d8dc;padding:34px 0;font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer img{height:56px}
+ul.list{margin:12px 0 0;padding-left:18px;font-size:15.5px}
+ul.list li{margin:0 0 6px}
