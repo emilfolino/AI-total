@@ -50,10 +50,23 @@ h1{font:800 22px/1.1 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
  .views button{flex:none}
  .hint{display:none}
 }
+
+#tog{position:fixed;left:16px;top:16px;z-index:4;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#tog:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{top:64px;width:min(340px,calc(100% - 32px));max-height:calc(100% - 80px)}
+body.nocard .card{display:none}
+body.nocard .hint{display:block}
+@media(max-height:620px){.card{width:min(300px,calc(100% - 32px));padding:12px 14px}h1{font-size:18px}.sub{display:none}#info ul{display:none}}
+@media(max-width:700px){
+ #tog{top:8px;left:8px}
+ .card{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:42%}
+ .hint{display:none!important}
+}
 </style>
+<button type="button" id="tog" aria-expanded="true" aria-controls="panel">Hide controls</button>
 <canvas id="stage" aria-label="3D model of Hus H plan 4"></canvas>
 <div id="load">Building the model…</div>
-<section class="card" aria-label="Views and notes">
+<section class="card" id="panel" aria-label="Views and notes">
  <h1>Hus H plan 4: challenge studios</h1>
  <p class="sub">Studios for the programme <b>AI-accelererad Innovation</b></p>
  <div class="views" id="views" role="group" aria-label="Camera views"></div>
@@ -64,6 +77,14 @@ h1{font:800 22px/1.1 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
 <div id="shot" role="dialog" aria-label="High-resolution image"><img id="shotimg" alt="High-resolution render of the current view"><p id="shotcap">Right-click the image and choose Save image (on a phone: press and hold).</p><button type="button" id="shotclose">Close</button></div>
 <div class="hint">Drag to look around · scroll or pinch to zoom · right-drag or two fingers to pan</div>
 
+<script>
+(() => {
+  const b = document.getElementById('tog');
+  const set = open => { document.body.classList.toggle('nocard', !open); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide controls' : 'Show controls'; };
+  b.addEventListener('click', () => set(document.body.classList.contains('nocard')));
+  if (innerWidth <= 700 || innerHeight < 520) set(false);   /* small screens start with the model unobstructed */
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -167,7 +188,7 @@ function screenStand(x, z, ry, w=1.2, h=.7, text, color) {
   if (text) plane(w*.94, h*.9, tex(512, 300, (c, W2, H2) => {
     c.fillStyle = color; c.fillRect(0, 0, W2, H2); c.fillStyle = '#fff';
     c.font = '600 30px Inter,sans-serif'; c.fillText('Utmaning', 30, 60);
-    c.font = '800 ' + (text.length > 12 ? 42 : 56) + 'px "Inter Tight",sans-serif'; c.fillText(text, 30, 140);
+    c.font = '800 ' + (text.length > 16 ? 32 : text.length > 12 ? 42 : 56) + 'px "Inter Tight",sans-serif'; c.fillText(text, 30, 140);
     c.globalAlpha = .55; c.fillRect(30, 190, 300, 10); c.fillRect(30, 220, 220, 10); c.fillRect(30, 250, 260, 10);
   }), 0, 1.05 + h/2, -.035, PI, g, []);
   return g;
@@ -288,15 +309,15 @@ function build() {
     c.fillStyle = '#fff'; c.font = '600 40px Inter,sans-serif'; c.fillText('Campusprogram · 180 hp', 70, 95);
     c.font = '800 104px "Inter Tight",sans-serif'; ['AI-accelererad', 'Innovation', ''].forEach((l, i) => c.fillText(l, 70, 270 + i*118));
     c.font = '400 34px Inter,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('Studenter bygger lösningar tillsammans med verkliga aktörer', 70, 680);
-    const groups = [['Samhällsaktörer', ['Blekingetrafiken', 'Svenska kraftnät'], 1380], ['Samarbetspartner', ['Kustbevakningen', 'Lysa'], 2700]];
+    const groups = [['Samhällsaktörer', ['Blekingetrafiken', 'Försäkringskassan IT', 'Kustbevakningen'], 1380], ['Företag', ['Lysa', 'Roxtec', 'NKT'], 2700]];
     for (const [head, names, x0] of groups) {
       c.fillStyle = '#fff'; c.font = '700 46px "Inter Tight",sans-serif'; c.fillText(head, x0, 110);
       names.forEach((n, i) => {
-        const x = x0 + (i % 3) * 430 - (head === 'Samarbetspartner' ? 0 : 0), y = 160;
+        const x = x0 + (i % 3) * 430 - (head === 'Företag' ? 0 : 0), y = 160;
         c.fillStyle = '#fff'; c.fillRect(x, y, 400, 470);
         c.fillStyle = '#e8613c'; c.fillRect(x, y + 440, 400, 30);
         c.fillStyle = '#132a2e'; c.textAlign = 'center';
-        c.font = '800 ' + (n.length > 12 ? 44 : 78) + 'px "Inter Tight",sans-serif'; c.fillText(n, x + 200, y + 250);
+        c.font = '800 ' + (n.length > 16 ? 34 : n.length > 12 ? 44 : 78) + 'px "Inter Tight",sans-serif'; c.fillText(n, x + 200, y + 250);
         c.font = '500 26px Inter,sans-serif'; c.fillStyle = '#6b7a78'; c.fillText('logotyp här', x + 200, y + 320); c.textAlign = 'left';
       });
     }
@@ -323,7 +344,7 @@ function build() {
       for (let k = 0; k < 6; k++) { c.fillStyle = sw[(i + k) % 5]; c.fillRect(x + (k % 3)*115, 160 + Math.floor(k/3)*115, 100, 100); } });
   });
   const cw = plane(6.4, 1.3, challenge, 3.75, 1.5, .08, 0); items.push(box(6.5, .04, .1, m.metal, 3.75, .82, .1));
-  pod(2.2, 3.6, m.teal, '#0f4c5c', 'Blekingetrafiken');             pod(5.4, 3.6, m.sand, '#a7762f', 'Svenska kraftnät');
+  pod(2.2, 3.6, m.teal, '#0f4c5c', 'Blekingetrafiken');             pod(5.4, 3.6, m.sand, '#a7762f', 'Försäkringskassan IT');
   pod(2.2, 8.0, m.sage, '#4f6b4c', 'Lysa'); pod(5.4, 8.0, m.coral, '#c44a28', 'Kustbevakningen');
   whiteboard(2.2, 5.65, N, 2.3, 'Sprint 3'); whiteboard(5.4, 5.65, N, 2.3, 'Användarbehov');
 
@@ -385,7 +406,7 @@ const views = [
    h:'H428, the new video studio', p:'About 13 m long and 5.6 m deep (about 70 m²) with the inner walls removed. No windows, so the light can be fully controlled. The recording set is at the far west end, with a control desk and a distance-teaching corner nearer the door. Everything here comes from H429:',
    li:['Green curtain on the west wall', 'Talk set: grey sofa, oval table, green armchair, banker\'s lamp', 'Presenter high table with laptop', 'Two octagon softboxes, the deep softbox, two LED panels', 'Two camera tripods, screens on stands', 'Control desk with the Yamaha mixer, shelf, acoustic screen']},
   {id:'partners', name:'Partner wall', eye:true, pos:[-.25, 1.6, -.6], look:[-2.4, 1.45, 6.2],
-   h:'Partner wall', p:'About 12 m of printed wall along the corridor on the way into the studios: the programme title, then the partners (Blekingetrafiken, Svenska kraftnät, Kustbevakningen, Lysa). Each pod screen also names its challenge partner.'}
+   h:'Partner wall', p:'About 12 m of printed wall along the corridor on the way into the studios: the programme title, then the partners (Blekingetrafiken, Försäkringskassan IT, Kustbevakningen, Lysa, Roxtec, NKT). Each pod screen also names its challenge partner.'}
 ];
 const vbox = document.getElementById('views'), info = document.getElementById('info');
 const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
